@@ -691,7 +691,7 @@
       label.textContent = topic;
       chip.hidden = false;
       form.dataset.interest = topic;
-      const typeMap = { 'Commercial build': 'Commercial / industrial', 'Grow facility': 'Commercial / industrial', 'Residential build': 'Residential home', 'Affordable housing build': 'Multi-unit / affordable', 'Custom build': 'Custom build' };
+      const typeMap = { 'Commercial build': 'Commercial / industrial', 'Grow facility': 'Commercial / industrial', 'Residential build': 'Residential home', 'Affordable housing build': 'Multi-unit / affordable', 'Custom build': 'Custom build', '2027 spring build': 'Custom build' };
       if (typeMap[topic] && form.project_type && !form.project_type.value) form.project_type.value = typeMap[topic];
       const msg = form.message;
       const line = `I'd like to ask about ${topic}.`;
