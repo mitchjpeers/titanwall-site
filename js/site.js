@@ -75,20 +75,88 @@
       window.addEventListener('wheel', dismissIntro, { passive: true });
       window.addEventListener('touchstart', dismissIntro, { passive: true });
 
-      // logo film: leave when it ends; never hold the page longer than 6.5s,
-      // and get out of the way at once if the video cannot play
-      const introVideo = document.getElementById('introVideo');
-      if (introVideo) {
-        introVideo.muted = true;
-        introVideo.addEventListener('ended', dismissIntro);
-        introVideo.addEventListener('error', dismissIntro);
-        const p = introVideo.play();
-        if (p && p.catch) p.catch(() => window.setTimeout(dismissIntro, 600));
-        window.setTimeout(dismissIntro, 6500);
+      // light-drawn logo: ~2.7s, then the overlay fades out; never holds the page longer than 4s
+      if (introOverlay.classList.contains('intro-light')) {
+        playLightIntro(introOverlay, dismissIntro);
+        window.setTimeout(dismissIntro, 4000);
       } else {
         window.setTimeout(dismissIntro, 2100);
       }
     }
+  }
+
+
+  // Lines of light trace the Titanwall cube (isometric), shoot past its corners,
+  // then the drawing rushes toward the camera with a soft burst of light.
+  function playLightIntro(root, done) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const G = { BLUE: root.querySelector('.il-blue g'), INK: root.querySelector('.il-cyan g') };
+    const CORE = { BLUE: '#c9d8ff', INK: '#eaf6ff' };
+    const bloom = root.querySelector('.il-bloom');
+    if (!G.BLUE || !G.INK || !bloom) { window.setTimeout(done, 300); return; }
+    const K = 16.5, C = Math.cos(Math.PI / 6);
+    const P = (x, y, z) => [(x - y) * C * K - 12, ((x + y) * 0.5 - z) * K + 4];
+    const ZS = 8.4, ZT = 6.9, ZP = 4.4, P0 = 3.4, P1 = 8.2, T0 = 5.6, D = 1.5;
+    const L = a => a.map(([x, z]) => [x, 10, z]), R = a => a.map(([y, z]) => [10, y, z]);
+    const segs = [], seen = new Set();
+    const key = (a, b) => [a, b].map(p => p.map(v => v.toFixed(2)).join(',')).sort().join('|');
+    const poly = (arr, col, closed = true) => {
+      for (let i = 0; i < arr.length - (closed ? 0 : 1); i++) {
+        const a = arr[i], b = arr[(i + 1) % arr.length], k = key(a, b);
+        if (!seen.has(k)) { seen.add(k); segs.push([a, b, col]); }
+      }
+    };
+    const slab = [[0, 10], [0, ZS], [T0, ZS], [T0, ZT], [10, ZT], [10, 10]];
+    const pocket = [[P0, ZS], [P0, ZP], [P1, ZP], [P1, ZT]];
+    poly([[0, 0, 10], [10, 0, 10], [10, 10, 10], [0, 10, 10]], 'BLUE');
+    poly(L(slab), 'BLUE', false); poly(R(slab), 'BLUE', false);
+    poly([[10, 10, ZT], [10, 10, 0]], 'INK', false);
+    poly(L([[0, ZS], [0, 0], [10, 0]]), 'INK', false); poly(R([[0, ZS], [0, 0], [10, 0]]), 'INK', false);
+    poly(L(pocket), 'INK', false); poly(R(pocket), 'INK', false);
+    poly(L(pocket).map(([x, y, z]) => [x, y - D, z]), 'INK', false);
+    poly(R(pocket).map(([x, y, z]) => [x - D, y, z]), 'INK', false);
+    const mk = (a, b, col) => {
+      const e = document.createElementNS(NS, 'line'); e.setAttribute('class', 'ln'); e.setAttribute('stroke', CORE[col]); G[col].appendChild(e);
+      const h = document.createElementNS(NS, 'circle'); h.setAttribute('fill', '#ffffff'); G[col].appendChild(h);
+      return { e, h, A: P(...a), B: P(...b), seed: Math.random() };
+    };
+    const lines = segs.map(([a, b, c]) => mk(a, b, c));
+    const ext = [[[10, 10, 10], [1, 0, 0], 'BLUE'], [[10, 10, 10], [0, 1, 0], 'BLUE'], [[10, 10, 0], [0, 0, -1], 'INK'], [[0, 10, ZS], [-1, 0, 0], 'INK'],
+                 [[10, 0, ZS], [0, -1, 0], 'BLUE'], [[10, 10, ZT], [1, 0, 0], 'INK'], [[10, 10, ZT], [0, 1, 0], 'INK']];
+    const exts = ext.map(([p, d, c]) => mk(p, [p[0] + d[0] * 40, p[1] + d[1] * 40, p[2] + d[2] * 40], c));
+    const O = P(10, 10, ZT);
+    const cb = (x1, y1, x2, y2) => t => {
+      let a = 0, b = 1, m;
+      for (let i = 0; i < 22; i++) { m = (a + b) / 2; const u = 1 - m, x = 3 * u * u * m * x1 + 3 * u * m * m * x2 + m * m * m; if (x < t) a = m; else b = m; }
+      m = (a + b) / 2; const u = 1 - m; return 3 * u * u * m * y1 + 3 * u * m * m * y2 + m * m * m;
+    };
+    const eDraw = cb(.33, 0, .2, 1), eExt = cb(.5, 0, .2, 1), eZoom = cb(.55, 0, .6, 1), eBloom = cb(.3, 0, .3, 1);
+    const prog = (t, s, d, e) => { const x = (t - s) / d; return x <= 0 ? 0 : x >= 1 ? 1 : e(x); };
+    const draw = (o, k, t, z) => {
+      const x = o.A[0] + (o.B[0] - o.A[0]) * k, y = o.A[1] + (o.B[1] - o.A[1]) * k;
+      o.e.setAttribute('x1', o.A[0]); o.e.setAttribute('y1', o.A[1]); o.e.setAttribute('x2', x); o.e.setAttribute('y2', y);
+      o.e.style.opacity = k > 0 ? (k < 1 ? 0.55 + 0.45 * Math.abs(Math.sin(t * 0.09 + o.seed * 20)) : 1) : 0;   // lights strike on
+      o.h.setAttribute('cx', x); o.h.setAttribute('cy', y); o.h.setAttribute('r', (2.6 / z).toFixed(2));
+      o.h.style.opacity = k > 0 && k < 1 ? 1 : 0;
+    };
+    const FADE = 2650;
+    let t0 = 0, left = false;
+    const frame = now => {
+      if (!root.isConnected) return;
+      if (!t0) t0 = now;
+      const t = now - t0;
+      const z = 1 + 1.6 * prog(t, 1450, 1300, eZoom);
+      lines.forEach((o, i) => draw(o, prog(t, 150 + i * 42, 340, eDraw), t, z));
+      exts.forEach((o, i) => draw(o, prog(t, 1100 + i * 60, 900, eExt), t, z));
+      const tf = 'translate(' + O[0] + ' ' + O[1] + ') scale(' + z + ') translate(' + (-O[0]) + ' ' + (-O[1]) + ')';
+      G.BLUE.setAttribute('transform', tf); G.INK.setAttribute('transform', tf);
+      const b = prog(t, 2050, 900, eBloom), sz = Math.max(innerWidth, innerHeight) * (0.2 + 2.6 * b);
+      bloom.style.width = bloom.style.height = sz + 'px'; bloom.style.marginLeft = bloom.style.marginTop = (-sz / 2) + 'px';
+      bloom.style.opacity = b > 0 ? Math.sin(Math.PI * Math.min(1, b * 1.15)).toFixed(3) : 0;
+      if (t >= FADE && !left) { left = true; done(); }
+      if (t < 3500) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
   }
 
   // ===== MOBILE NAV =====

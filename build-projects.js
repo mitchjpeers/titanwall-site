@@ -170,7 +170,7 @@ function render(p, all) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=0098e551cb">
+<link rel="stylesheet" href="../css/site.css?v=0eded1bb36">
 </head>
 <body>
 
@@ -351,7 +351,7 @@ function render(p, all) {
   </div>
 </footer>
 
-<script src="../js/site.js?v=2519e09ab5"></script>
+<script src="../js/site.js?v=ae3cf504c3"></script>
 </body>
 </html>
 `;
