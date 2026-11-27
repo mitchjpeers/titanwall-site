@@ -3,4 +3,4 @@ Allow: /
 Disallow: /thanks.html
 Disallow: /404.html
 
-Sitemap: https://mitchjpeers.github.io/titanwall-site/sitemap.xml
+Sitemap: https://titanwall.com/sitemap.xml

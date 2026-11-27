@@ -1,7 +1,7 @@
 # Titanwall Site
 
 Marketing site for Titanwall MGO structural insulated panels. Served via GitHub Pages from `main`:
-https://mitchjpeers.github.io/titanwall-site/
+https://titanwall.com/
 
 ## Launch setup (one-time)
 
