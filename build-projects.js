@@ -155,15 +155,15 @@ function render(p, all) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="${FAVICON}">
 <!-- seo:start (maintained by tools/seo.js) -->
-<link rel="canonical" href="https://titanwall.com/projects/${p.slug}.html">
+<link rel="canonical" href="https://www.titanwall.com/projects/${p.slug}.html">
 <meta property="og:site_name" content="Titanwall MGO">
 <meta property="og:locale" content="en_CA">
-<meta property="og:url" content="https://titanwall.com/projects/${p.slug}.html">
-<meta property="og:image" content="https://titanwall.com/assets/og-share.jpg">
+<meta property="og:url" content="https://www.titanwall.com/projects/${p.slug}.html">
+<meta property="og:image" content="https://www.titanwall.com/assets/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Titanwall MGO: structure, insulation, barrier, one panel">
-<meta name="twitter:image" content="https://titanwall.com/assets/og-share.jpg">
+<meta name="twitter:image" content="https://www.titanwall.com/assets/og-share.jpg">
 <meta name="theme-color" content="#0b0d10">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <!-- seo:end -->
@@ -351,7 +351,7 @@ function render(p, all) {
   </div>
 </footer>
 
-<script src="../js/site.js?v=ae3cf504c3"></script>
+<script src="../js/site.js?v=f6b9996c8a"></script>
 </body>
 </html>
 `;

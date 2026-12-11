@@ -5,7 +5,7 @@
   // and skips anyone whose browser sends Do Not Track.
   const ANALYTICS = {
     umamiWebsiteId: '',
-    domains: 'titanwall.com',
+    domains: 'www.titanwall.com',
   };
   const trackQueue = [];
   function track(name, data) {
