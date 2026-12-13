@@ -170,7 +170,7 @@ function render(p, all) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=44340cf456">
+<link rel="stylesheet" href="../css/site.css?v=6c74149442">
 </head>
 <body>
 
@@ -183,11 +183,12 @@ function render(p, all) {
       <div><strong>TITAN</strong><span>WALLMGO</span></div>
     </a>
     <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#homes">Homes</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#process">Process</a></li>
       <li><a href="../panel-system.html">Panel System</a></li>
       <li><a href="../inside-the-building.html">Inside the Build</a></li>
       <li><a href="../why-titanwall.html">Why Titanwall</a></li>
-      <li><a href="../index.html#process">Process</a></li>
-      <li><a href="../index.html#projects">Projects</a></li>
       <li><a href="../index.html#contact">Contact</a></li>
       <li><a href="../index.html#contact" class="nav-quote">Get a Quote</a></li>
     </ul>
@@ -238,7 +239,7 @@ function render(p, all) {
 
       <aside class="proj-side">
         <div class="proj-photo-lg reveal">
-          <img src="../assets/proj-${p.slug}.jpg" alt="${esc(p.title)} — ${esc(p.category.toLowerCase())} build using Titanwall MGO SIPs" loading="lazy">
+          <img src="../assets/proj-${p.slug}.jpg?v=3" alt="${esc(p.title)} — ${esc(p.category.toLowerCase())} build using Titanwall MGO SIPs" loading="lazy">
         </div>
         <div class="proj-feats reveal">
           <h3>Project features</h3>
@@ -276,7 +277,7 @@ function render(p, all) {
         ${others.map(o => `<a class="project-card reveal" href="${o.slug}.html">
           <div class="project-plate">
             <span class="project-cat">${esc(o.category)}</span>
-            <img src="../assets/proj-${o.slug}.jpg" alt="" loading="lazy">
+            <img src="../assets/proj-${o.slug}.jpg?v=3" alt="" loading="lazy">
           </div>
           <div class="project-body">
             <h3>${esc(o.title)}</h3>
