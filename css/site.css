@@ -3818,3 +3818,5 @@ header, footer.site-footer, .hero, .proj-hero, .intro-overlay,
 .homes-banner::after{background:linear-gradient(to top,rgba(8,10,14,.78) 0%,rgba(8,10,14,.25) 26%,rgba(8,10,14,0) 45%);}
 .homes-banner-copy{padding:26px 32px;}
 @media(max-width:760px){.homes-banner img{aspect-ratio:4/3;}}
+.homes-banner img{aspect-ratio:16/10;object-position:50% 62%;}
+.homes-banner::after{background:linear-gradient(to top,rgba(8,10,14,.72) 0%,rgba(8,10,14,.2) 20%,rgba(8,10,14,0) 34%);}
